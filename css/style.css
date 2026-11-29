@@ -63,6 +63,12 @@ button {
 }
 
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  max-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
   width: 100%;
   background-color: #ffffff;
 }
@@ -620,3 +626,6 @@ button.header__toggle.is-touch-pressed:not(:disabled), button.header__contact.is
 @media (prefers-reduced-motion: reduce) {
   button.is-touch-pressed:not(:disabled), .request-form__options label.is-touch-pressed span { transform: none; }
 }
+
+html { scroll-padding-top: calc(var(--header-height, 82px) + 16px); }
+.header__link[aria-current="location"]:hover { color: var(--color-active); }
