@@ -1,6 +1,7 @@
 (() => {
-const subscribeForm = document.querySelector('.subscribe__form');
-if (subscribeForm) {
+const initSubscribeForm = () => {
+  const subscribeForm = document.querySelector('.subscribe__form');
+  if (!subscribeForm) return;
   const emailInput = subscribeForm.querySelector('.subscribe__input');
   const subscribeButton = subscribeForm.querySelector('.subscribe__button');
   const emailError = subscribeForm.querySelector('.subscribe__error');
@@ -36,9 +37,12 @@ if (subscribeForm) {
   };
   emailInput.addEventListener('input', handleEmailInput);
   subscribeForm.addEventListener('submit', handleSubscribeSubmit);
-}
-const requestModal = document.querySelector('.request-modal');
-if (requestModal) {
+};
+
+const initRequestModal = () => {
+  const requestModal = document.querySelector('.request-modal');
+  if (!requestModal) return;
+  const { normalizePhoneDigits: normalizeRequestDigits, formatPhone: formatRequestPhone, isValidPhone, normalizeName, isValidName } = window.RubyHomeFormValidation;
   const requestForm = requestModal.querySelector('.request-form');
   const requestTitle = requestModal.querySelector('.request-modal__title');
   const requestSuccess = requestModal.querySelector('.request-modal__success');
@@ -65,34 +69,8 @@ if (requestModal) {
     else input.removeAttribute('aria-invalid');
   };
 
-  const formatRequestPhone = (digits) => {
-    if (!digits) return '';
-    const number = digits.slice(1, 11);
-    let value = '+7';
-    if (number.length) value += ` (${number.slice(0, 3)}`;
-    if (number.length >= 3) value += ') ';
-    if (number.length > 3) value += number.slice(3, 6);
-    if (number.length > 6) value += `-${number.slice(6, 8)}`;
-    if (number.length > 8) value += `-${number.slice(8, 10)}`;
-    return value;
-  };
-
-  const normalizeRequestDigits = (value) => {
-    const raw = value.trim();
-    const digits = raw.replace(/\D/g, '');
-    if (!digits) return '';
-    if (raw.startsWith('+')) {
-      return raw.startsWith('+7') && digits.length <= 11 ? digits : null;
-    }
-    if (digits.length === 10) return `7${digits}`;
-    if (digits.length === 11 && digits.startsWith('8')) return `7${digits.slice(1)}`;
-    if (digits.startsWith('7') && digits.length <= 11) return digits;
-    if (digits === '8') return '7';
-    return digits.length < 10 ? `7${digits}` : null;
-  };
-
   const handlePhoneValidation = () => {
-    setRequestError(phoneInput, /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/.test(phoneInput.value) ? '' : 'Enter a complete phone number: +7 (999) 999-99-99.');
+    setRequestError(phoneInput, isValidPhone(phoneInput.value) ? '' : 'Enter a complete phone number: +7 (999) 999-99-99.');
   };
 
   const handlePhoneInput = () => {
@@ -141,12 +119,9 @@ if (requestModal) {
   };
 
   const validateRequest = () => {
-    nameInput.value = nameInput.value.trim().normalize('NFC');
+    nameInput.value = normalizeName(nameInput.value);
     emailInput.value = emailInput.value.trim();
-    // Letters, spaces and at most one hyphen or apostrophe across the full name.
-    const validName = /\p{L}/u.test(nameInput.value)
-      && /^[\p{Script=Cyrillic}\p{Script=Latin}\s'’\-]+$/u.test(nameInput.value)
-      && (nameInput.value.match(/['’\-]/g) || []).length <= 1;
+    const validName = isValidName(nameInput.value);
     setRequestError(nameInput, validName ? '' : 'Enter a name using Cyrillic or Latin letters and at most one hyphen or apostrophe.');
     handlePhoneValidation();
     setRequestError(emailInput, emailInput.validity.valid ? '' : 'Please enter a valid email address.');
@@ -276,5 +251,8 @@ if (requestModal) {
   phoneInput.addEventListener('input', handlePhoneInput);
   phoneInput.addEventListener('blur', handlePhoneValidation);
   phoneInput.addEventListener('beforeinput', handlePhoneBeforeInput);
-}
+};
+
+initSubscribeForm();
+initRequestModal();
 })();

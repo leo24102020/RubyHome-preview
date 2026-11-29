@@ -1,7 +1,8 @@
 (() => {
 // Measure the stationary wrapper so movement never feeds back into the pointer offset.
-const heroMagnet = document.querySelector('.hero__magnet');
-if (heroMagnet) {
+const initHeroMagnet = () => {
+  const heroMagnet = document.querySelector('.hero__magnet');
+  if (!heroMagnet) return;
   const magneticButton = heroMagnet.querySelector('.hero__button');
   const magneticMedia = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   const resetMagneticButton = () => {
@@ -23,10 +24,11 @@ if (heroMagnet) {
   magneticButton.addEventListener('blur', resetMagneticButton);
   magneticMedia.addEventListener('change', resetMagneticButton);
   window.addEventListener('blur', resetMagneticButton);
-}
+};
 
-const heroVisual = document.querySelector('.hero__visual');
-if (heroVisual) {
+const initHeroTilt = () => {
+  const heroVisual = document.querySelector('.hero__visual');
+  if (!heroVisual) return;
   const heroImage = heroVisual.querySelector('.hero__image');
   const tiltMedia = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   const resetHeroTilt = () => {
@@ -46,10 +48,11 @@ if (heroVisual) {
   heroVisual.addEventListener('pointercancel', resetHeroTilt);
   tiltMedia.addEventListener('change', resetHeroTilt);
   window.addEventListener('blur', resetHeroTilt);
-}
+};
 
-const featuredPhoto = document.querySelector('.featured__photo');
-if (featuredPhoto) {
+const initFeaturedParallax = () => {
+  const featuredPhoto = document.querySelector('.featured__photo');
+  if (!featuredPhoto) return;
   const parallaxImage = featuredPhoto.querySelector('img');
   const parallaxMedia = window.matchMedia('(prefers-reduced-motion: no-preference)');
   let parallaxFrame = 0;
@@ -72,87 +75,10 @@ if (featuredPhoto) {
   window.addEventListener('resize', handleFeaturedParallax);
   parallaxMedia.addEventListener('change', handleFeaturedParallax);
   updateFeaturedParallax();
-}
-
-// Progressive enhancement: content stays visible without JS or IntersectionObserver.
-const revealMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
-if ('IntersectionObserver' in window && !revealMedia.matches) {
-  const revealElements = [...document.querySelectorAll([
-    '.hero__content > *', '.hero__visual',
-    '.partners__title', '.partners__item',
-    '.properties__title', '.properties__item',
-    '.featured__title', '.featured__description', '.featured__card', '.featured__photo',
-    '.reviews__eyebrow', '.reviews__title', '.reviews__slider',
-    '.subscribe__title', '.subscribe__description', '.subscribe__form',
-    '.footer__copyright', '.privacy__title', '.privacy__text > *',
-  ].join(','))];
-  const revealAnimations = new Map();
-  const revealDelays = new WeakMap();
-  const revealOpacities = new WeakMap();
-  const revealGroups = new Map();
-  let previousRevealScroll = window.scrollY;
-  let isRevealScrollingDown = true;
-  const handleRevealDirection = () => {
-    const position = window.scrollY;
-    if (position !== previousRevealScroll) isRevealScrollingDown = position > previousRevealScroll;
-    previousRevealScroll = position;
-  };
-  window.addEventListener('scroll', handleRevealDirection, { passive: true });
-  const revealElement = (element, immediate = false) => {
-    if (!element.classList.contains('scroll-reveal--pending')) return;
-    element.classList.remove('scroll-reveal--pending');
-    if (immediate || revealMedia.matches) return;
-    // Individual translate preserves existing transforms (e.g. the Figma card offset).
-    const animation = element.animate([
-      { opacity: 0, translate: '0 48px' },
-      { opacity: revealOpacities.get(element), translate: '0 0' },
-    ], { duration: 800, delay: revealDelays.get(element) || 0, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
-    revealAnimations.set(element, animation);
-    const cleanupAnimation = () => {
-      if (revealAnimations.get(element) === animation) revealAnimations.delete(element);
-    };
-    animation.finished.then(cleanupAnimation).catch(cleanupAnimation);
-  };
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        revealElement(entry.target, !isRevealScrollingDown);
-        return;
-      }
-      // Re-arm only below the viewport, never as a block leaves through the top.
-      if (entry.boundingClientRect.top >= window.innerHeight && !entry.target.contains(document.activeElement)) {
-        revealAnimations.get(entry.target)?.cancel();
-        entry.target.classList.add('scroll-reveal--pending');
-      }
-    });
-  }, { threshold: 0, rootMargin: '0px' });
-  revealElements.forEach((element) => {
-    const groupIndex = revealGroups.get(element.parentElement) || 0;
-    revealGroups.set(element.parentElement, groupIndex + 1);
-    revealDelays.set(element, Math.min(groupIndex % 6, 3) * 90);
-    revealOpacities.set(element, getComputedStyle(element).opacity);
-    element.classList.add('scroll-reveal--pending');
-    revealObserver.observe(element);
-  });
-  const handleRevealFocus = (event) => {
-    const pending = event.target.closest('.scroll-reveal--pending');
-    if (pending) revealElement(pending, true);
-    // Keyboard navigation must not wait for an in-progress entrance animation.
-    revealAnimations.forEach((animation, element) => {
-      if (element.contains(event.target)) animation.finish();
-    });
-  };
-  const handleRevealMotionChange = () => {
-    if (!revealMedia.matches) return;
-    revealElements.forEach((element) => revealElement(element, true));
-    revealAnimations.forEach((animation) => animation.finish());
-    revealObserver.disconnect();
-  };
-  document.addEventListener('focusin', handleRevealFocus);
-  revealMedia.addEventListener('change', handleRevealMotionChange);
-}
+};
 
 // Touch feedback complements hover without intercepting clicks or page scrolling.
+const initTouchFeedback = () => {
 let touchPressedControl = null;
 let touchPressedPointer = null;
 let touchReleaseTimer = 0;
@@ -203,4 +129,10 @@ document.addEventListener('pointermove', handleTouchMove, { passive: true });
 document.addEventListener('pointerup', handleTouchRelease, { passive: true });
 document.addEventListener('pointercancel', handleTouchCancel, { passive: true });
 window.addEventListener('blur', clearTouchFeedback);
+};
+
+initHeroMagnet();
+initHeroTilt();
+initFeaturedParallax();
+initTouchFeedback();
 })();

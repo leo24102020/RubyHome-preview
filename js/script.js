@@ -2,9 +2,10 @@
 (() => {
   const entry = document.currentScript;
   if (!entry || [...document.scripts].some((script) => script.src.includes('/js/navigation.js'))) return;
-  ['properties', 'navigation', 'reviews', 'forms', 'effects'].forEach((feature) => {
+  const versions = { properties: 1, navigation: 2, reviews: 1, 'form-validation': 1, forms: 2, effects: 2, 'scroll-reveal': 1 };
+  Object.entries(versions).forEach(([feature, version]) => {
     const script = document.createElement('script');
-    script.src = new URL(`${feature}.js?v=release-1`, entry.src).href;
+    script.src = new URL(`${feature}.js?v=release-${version}`, entry.src).href;
     script.async = false;
     document.head.append(script);
   });
