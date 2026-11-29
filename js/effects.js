@@ -55,26 +55,48 @@ const initFeaturedParallax = () => {
   if (!featuredPhoto) return;
   const parallaxImage = featuredPhoto.querySelector('img');
   const parallaxMedia = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  const supportsObserver = 'IntersectionObserver' in window;
+  let nearViewport = !supportsObserver;
+  let active = false;
   let parallaxFrame = 0;
   const updateFeaturedParallax = () => {
     parallaxFrame = 0;
-    if (!parallaxMedia.matches) {
-      parallaxImage.style.removeProperty('--featured-parallax');
-      return;
-    }
+    if (!active) return;
     const bounds = featuredPhoto.getBoundingClientRect();
     const distanceFromCenter = window.innerHeight / 2 - bounds.top - bounds.height / 2;
     const offset = Math.max(-36, Math.min(36, distanceFromCenter * .12));
     parallaxImage.style.setProperty('--featured-parallax', `${offset.toFixed(2)}px`);
   };
   const handleFeaturedParallax = () => {
-    if (parallaxFrame) return;
-    parallaxFrame = window.requestAnimationFrame(updateFeaturedParallax);
+    if (active && !parallaxFrame) parallaxFrame = window.requestAnimationFrame(updateFeaturedParallax);
   };
-  window.addEventListener('scroll', handleFeaturedParallax, { passive: true });
+  const syncParallaxActivity = () => {
+    const enabled = nearViewport && parallaxMedia.matches;
+    if (enabled === active) return;
+    active = enabled;
+    if (active) {
+      window.addEventListener('scroll', handleFeaturedParallax, { passive: true });
+      updateFeaturedParallax();
+    } else {
+      window.removeEventListener('scroll', handleFeaturedParallax);
+      window.cancelAnimationFrame(parallaxFrame);
+      parallaxFrame = 0;
+    }
+  };
+  const handleParallaxMotionChange = () => {
+    syncParallaxActivity();
+    if (!parallaxMedia.matches) parallaxImage.style.removeProperty('--featured-parallax');
+  };
+  if (supportsObserver) {
+    const observer = new IntersectionObserver(([entry]) => {
+      nearViewport = entry.isIntersecting;
+      syncParallaxActivity();
+    }, { rootMargin: '200px 0px', threshold: 0 });
+    observer.observe(featuredPhoto);
+  }
   window.addEventListener('resize', handleFeaturedParallax);
-  parallaxMedia.addEventListener('change', handleFeaturedParallax);
-  updateFeaturedParallax();
+  parallaxMedia.addEventListener('change', handleParallaxMotionChange);
+  syncParallaxActivity();
 };
 
 // Touch feedback complements hover without intercepting clicks or page scrolling.
