@@ -3,11 +3,11 @@
   if (!('IntersectionObserver' in window) || typeof Element.prototype.animate !== 'function') return;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const elements = [...document.querySelectorAll([
-    '.hero__content > *', '.hero__visual', '.partners__title', '.partners__item',
-    '.properties__title', '.properties__item', '.featured__title', '.featured__description',
-    '.featured__card', '.featured__photo', '.reviews__eyebrow', '.reviews__title', '.reviews__slider',
-    '.subscribe__title', '.subscribe__description', '.subscribe__form', '.footer__copyright',
-    '.privacy__title', '.privacy__text > *',
+    '.hero__content', '.hero__visual', '.partners__title',
+    '.properties__title', '.featured__title',
+    '.featured__photo', '.reviews__title',
+    '.subscribe__title',
+    '.privacy__title',
   ].join(','))];
   const animations = new Map();
   const delays = new WeakMap();

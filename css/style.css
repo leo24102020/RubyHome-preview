@@ -35,9 +35,9 @@
 :root {
   --color-text: #030712;
   --color-muted: #626775;
-  --color-primary: #306bff;
+  --color-primary: #2456d6;
   --color-primary-hover: #2456d6;
-  --color-active: #ff7849;
+  --color-active: #b74219;
 }
 
 * {
@@ -47,7 +47,7 @@
 body {
   margin: 0;
   color: var(--color-text);
-  font-family: Arial, sans-serif;
+  font-family: 'Poppins', sans-serif;
 }
 
 button, a {
@@ -219,8 +219,8 @@ html {
 }
 
 .hero__button {
-  border-color: #2e6eff;
-  background-color: #2e6eff;
+  border-color: #2456d6;
+  background-color: #2456d6;
 }
 
 .hero__container {
@@ -472,7 +472,7 @@ html {
 
 .property-card__price {
   margin: 0;
-  color: #fe753f;
+  color: #b74219;
   font-size: 22px;
   font-weight: 600;
   line-height: 1.5;
@@ -482,7 +482,7 @@ html {
   padding: 10px 20px;
   border: 0;
   border-radius: 5px;
-  background-color: #2e6eff;
+  background-color: #2456d6;
   color: #ffffff;
   font-size: 16px;
   font-weight: 500;
@@ -558,8 +558,7 @@ html {
 .featured__card {
   min-width: 0;
   padding: 25px;
-  border-radius: 10px;
-  background: #fff;
+  background: transparent;
 }
 
 .featured__icon {
@@ -670,16 +669,6 @@ html {
   color: #030a1b;
 }
 
-.reviews__eyebrow {
-  margin: 0 0 10px;
-  color: #fe753f;
-  text-align: center;
-  text-transform: uppercase;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 1.28px;
-}
-
 .reviews__title {
   margin: 0 0 40px;
   text-align: center;
@@ -697,7 +686,7 @@ html {
   height: auto;
   min-height: 260px;
   padding: 28px;
-  border: 2px solid rgb(254 117 63 / 10%);
+  border: 1px solid #dedee5;
   border-radius: 10px;
   background: #fff;
 }
@@ -707,7 +696,6 @@ html {
   align-items: center;
   gap: 30px;
   position: relative;
-  padding-right: 64px;
   min-height: 74px;
 }
 
@@ -733,16 +721,6 @@ html {
   opacity: .7;
 }
 
-.reviews__quote {
-  position: absolute;
-  right: 0;
-  top: 5px;
-  width: 64px;
-  height: 57px;
-  opacity: .1;
-  transform: rotate(180deg);
-}
-
 .reviews__text {
   margin: 30px 0 0;
   font-size: 16px;
@@ -762,19 +740,19 @@ html {
   border: 0;
   padding: 0;
   margin: 0 !important;
-  width: 12px;
-  height: 12px;
-  background: #ededed;
+  width: 24px;
+  height: 24px;
+  background: #dedee5;
   opacity: 1;
   cursor: pointer;
 }
 
 .reviews__pagination .swiper-pagination-bullet-active {
-  background: #2e6eff;
+  background: #2456d6;
 }
 
 .reviews__pagination button:focus-visible {
-  outline: 3px solid #2e6eff;
+  outline: 3px solid #2456d6;
   outline-offset: 4px;
 }
 
@@ -786,7 +764,6 @@ html {
   .reviews__author {
     gap: 14px;
     padding-right: 0;
-    padding-bottom: 64px;
   }
 
   .reviews__name {
@@ -797,9 +774,6 @@ html {
     font-size: 13px;
   }
 
-  .reviews__quote {
-    top: 84px;
-  }
 }
 
 @media (min-width: 800px) {
@@ -815,7 +789,7 @@ html {
 @media (hover: hover) {
   .reviews__pagination .swiper-pagination-bullet:hover {
     background-color: #fff;
-    box-shadow: inset 0 0 0 1px #2e6eff;
+    box-shadow: inset 0 0 0 1px #2456d6;
   }
 }
 
@@ -826,7 +800,7 @@ html {
   padding: 70px 32px;
   min-height: 403px;
   border-radius: 10px;
-  background: #433e89 url('../assets/img/purple.svg') center / 100% auto no-repeat;
+  background: #433e89;
   color: #fff;
   text-align: center;
   font-family: 'Poppins', sans-serif;
@@ -876,7 +850,7 @@ html {
 }
 
 .subscribe__input::placeholder {
-  color: #85858f;
+  color: #626572;
   opacity: 1;
 }
 
@@ -891,7 +865,7 @@ html {
   padding: 16px 40px;
   border: 0;
   border-radius: 8px;
-  background: #2e6eff;
+  background: #2456d6;
   color: #fff;
   font: 500 16px/24px 'Poppins', sans-serif;
   cursor: pointer;
@@ -1050,7 +1024,7 @@ body.has-request-modal {
 }
 
 .request-form__field input::placeholder {
-  color: #8b8c94;
+  color: #626572;
   opacity: 1;
 }
 
@@ -1105,13 +1079,13 @@ body.has-request-modal {
 }
 
 .request-form__options input:checked + span {
-  border-color: #2e6eff;
-  background: #2e6eff;
+  border-color: #2456d6;
+  background: #2456d6;
   color: #fff;
 }
 
 .request-form__options input:focus-visible + span {
-  outline: 3px solid #2e6eff;
+  outline: 3px solid #2456d6;
   outline-offset: 3px;
 }
 
@@ -1127,12 +1101,12 @@ body.has-request-modal {
   width: 20px;
   height: 20px;
   margin: 1px 0 0;
-  accent-color: #2e6eff;
+  accent-color: #2456d6;
   cursor: pointer;
 }
 
 .request-form__consent a {
-  color: #2e6eff;
+  color: #2456d6;
 }
 
 .request-form__submit {
@@ -1140,7 +1114,7 @@ body.has-request-modal {
   padding: 16px;
   border: 0;
   border-radius: 8px;
-  background: #2e6eff;
+  background: #2456d6;
   color: #fff;
   font: 500 16px/24px 'Poppins', sans-serif;
 }
@@ -1197,25 +1171,25 @@ body.has-request-modal {
 
 @media (hover: hover) {
   .request-modal__close:hover::before, .request-modal__close:hover::after {
-    background-color: #2e6eff;
+    background-color: #2456d6;
   }
 
   .request-form__options label:hover span {
     background-color: #fff;
-    color: #2e6eff;
-    border-color: #2e6eff;
+    color: #2456d6;
+    border-color: #2456d6;
     transform: scale(1.1);
   }
 }
 
 .request-modal__close.is-touch-pressed::before, .request-modal__close.is-touch-pressed::after {
-  background-color: #2e6eff;
+  background-color: #2456d6;
 }
 
 .request-form__options label.is-touch-pressed span {
   background-color: #fff;
-  color: #2e6eff;
-  border-color: #2e6eff;
+  color: #2456d6;
+  border-color: #2456d6;
   transform: scale(1.1);
 }
 
@@ -1307,9 +1281,9 @@ body.has-request-modal {
 @media (hover: hover) {
   button:not(:disabled):hover {
     background-color: #fff;
-    color: #2e6eff;
-    border-color: #2e6eff;
-    box-shadow: inset 0 0 0 1px #2e6eff;
+    color: #2456d6;
+    border-color: #2456d6;
+    box-shadow: inset 0 0 0 1px #2456d6;
     transform: scale(1.1);
   }
 
@@ -1320,9 +1294,9 @@ body.has-request-modal {
 
 button.is-touch-pressed:not(:disabled) {
   background-color: #fff;
-  color: #2e6eff;
-  border-color: #2e6eff;
-  box-shadow: inset 0 0 0 1px #2e6eff;
+  color: #2456d6;
+  border-color: #2456d6;
+  box-shadow: inset 0 0 0 1px #2456d6;
   transform: scale(1.1);
 }
 
@@ -1354,4 +1328,27 @@ button.header__toggle.is-touch-pressed:not(:disabled), button.header__contact.is
   button:not(:disabled):hover, .request-form__options label:hover span, button.is-touch-pressed:not(:disabled), .request-form__options label.is-touch-pressed span {
     transform: none;
   }
+}
+
+/* Clear context for illustrative content and simulated actions. */
+.reviews__note {
+  margin: -24px auto 40px;
+  max-width: 65ch;
+  text-align: center;
+  color: #555966;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.request-modal__note {
+  margin: 0 0 20px;
+  color: #555966;
+  font-size: 14px;
+  line-height: 1.5;
+}
+::selection {
+  background: #dce6ff;
+  color: #030a1b;
+}
+input {
+  caret-color: #2456d6;
 }
